@@ -6,6 +6,30 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-primary: #0F294A;
+    --color-primary-soft: #D5E3FF;
+    --color-accent: #F26411;
+    --color-accent-soft: #FFEDE7;
+    --color-ink: #1B1B1E;
+    --color-muted: #555B65;
+    --color-surface: #FAF9FC;
+    --color-panel: #FFFFFF;
+    --color-soft: #F5F3F6;
+    --color-line: #D5D7DE;
+    --color-success-soft: #DCFCE7;
+    --color-success-ink: #14532D;
+    --font-display: 'Red Hat Text', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Radio Canada Big', ui-sans-serif, system-ui, sans-serif;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
 }
