@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar dan Detail Berita — Institut Teknologi Khatulistiwa (ITK)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F26411',
+        'on-accent': '#00142F',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'light-primary': '#0F294A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D5E3FF',
+        'light-on-primary-container': '#001B3B',
+        'light-secondary': '#C2410C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE7',
+        'light-on-secondary-container': '#581E00',
+        'light-background': '#FAF9FC',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FAF9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F6',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-on-surface': '#1B1B1E',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navbar Institusi (Identik) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../beranda/BerandaPortalITK.html" class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-primary leading-tight">Institut Teknologi Khatulistiwa</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Portal Resmi Akademik &amp; Riset</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../beranda/BerandaPortalITK.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Beranda</a>
+          <a href="#berita" class="font-label text-label-lg text-light-primary border-b-2 border-accent py-gutter-xs">Berita</a>
+          <a href="../publikasi-riset/PublikasiDanRiset.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Publikasi &amp; Riset</a>
+          <a href="../profil-peneliti/ProfilPeneliti.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Peneliti</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../login-admin/LoginAdmin.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded border border-light-primary hover:opacity-90 transition-opacity duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Portal Admin</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl mx-auto px-gutter-xl py-section w-full flex flex-col gap-gutter-xl">
+      <!-- Page Title & Breadcrumb -->
+      <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-lg">
+        <span class="font-label text-label-sm text-light-secondary uppercase">Warta Kampus</span>
+        <h1 class="font-headline text-headline-lg text-light-on-surface">Daftar dan Detail Berita</h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant">Liputan resmi kegiatan akademik, prestasi mahasiswa, dan perkembangan riset di lingkungan ITK.</p>
+      </div>
+
+      <!-- Split: Daftar Berita (Left 4 cols) + Detail Berita (Right 8 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Daftar Berita -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-light-on-surface">Arsip Berita</h2>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">4 Artikel</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="button" onclick="selectNews(1)" id="news-item-1" class="text-left p-gutter-md rounded-lg border-2 border-light-primary bg-light-surface-container-lowest flex flex-col gap-gutter-xs cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-secondary uppercase">Inovasi Riset</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">24 Des 2026</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-primary">Tim Mahasiswa ITK Raih Juara I Kontes Drone Otonom Nasional</h3>
+            </button>
+
+            <button type="button" onclick="selectNews(2)" id="news-item-2" class="text-left p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary flex flex-col gap-gutter-xs cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-secondary uppercase">Kampus Hijau</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">19 Des 2026</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface">Peresmian Laboratorium Mikrogrid Surya Terpadu 250 kWp</h3>
+            </button>
+
+            <button type="button" onclick="selectNews(3)" id="news-item-3" class="text-left p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary flex flex-col gap-gutter-xs cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-secondary uppercase">Kerja Sama</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">14 Des 2026</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface">ITK Jalin Kemitraan Riset Semikonduktor dengan Konsorsium Industri</h3>
+            </button>
+
+            <button type="button" onclick="selectNews(4)" id="news-item-4" class="text-left p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary flex flex-col gap-gutter-xs cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-secondary uppercase">Akademik</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">08 Des 2026</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface">Seminar Nasional Teknologi Terapan dan Hilirisasi Inovasi 2026</h3>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Detail Berita -->
+        <article class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden">
+          <img id="detail-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBMOIHWwaAPF0dyhp0TEFX-wzun_a5tq9ZczTqHWzL0vdxjX5OA3Jd6WFRPVxIZqAH46ZI_86vRAVWdtqh7T7L1mYhn3a4OCVDEXlhEuzaAt5UxWSyVk_27AW-_4JhUVs8RkGbF1t2duyXpvXQYitxRbK49LorxsLEFjyRh5xCGbJLTsoLfqbWcVS_wwZGWTmaqaRq5M1agX2tzwCJVjugD12M3jNVOrsXmpuyX5G8_4hXxdJW2" alt="Tim Mahasiswa ITK Menguji Drone Otonom" class="w-full h-80 object-cover border-b border-light-outline-variant">
+          <div class="p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-sm border-b border-light-outline-variant pb-gutter-lg">
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <span id="detail-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container text-light-on-primary-container">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Inovasi Riset</span>
+                </span>
+                <span id="detail-date" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">24 Desember 2026</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">Oleh: Humas &amp; Publikasi ITK</span>
+              </div>
+              <h2 id="detail-title" class="font-headline text-headline-lg text-light-on-surface text-balance">Tim Mahasiswa ITK Raih Juara I Kontes Drone Otonom Nasional</h2>
+            </header>
+
+            <div id="detail-body" class="flex flex-col gap-gutter-md font-body text-body-lg text-light-on-surface max-w-prose text-pretty">
+              <p>Tim Garuda Khatulistiwa dari Program Studi Teknik Informatika dan Teknik Elektro Institut Teknologi Khatulistiwa (ITK) berhasil meraih Juara Pertama pada kategori Wahana Udara Otonom dalam Kontes Robotika Nasional 2026.</p>
+              <p>Keunggulan utama wahana rancangan mahasiswa ITK terletak pada algoritma pemetaan visual-inersia (Visual-Inertial Odometry) yang berjalan secara lokal pada komputer mini di dalam drone. Sistem ini memungkinkan wahana melakukan pemetaan kontur lahan gambut dan deteksi titik panas tanpa bergantung pada sinyal GPS.</p>
+              <p>Pembimbing tim, Dr. Nadia Kusuma, M.T., menyatakan bahwa riset ini merupakan bagian dari peta jalan pengembangan sistem otonom kampus yang ke depannya akan diuji coba bersama dinas kehutanan daerah untuk mitigasi kebakaran lahan.</p>
+            </div>
+
+            <footer class="pt-gutter-lg border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+              <a href="../beranda/BerandaPortalITK.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-light-secondary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+                <span>Kembali ke Beranda</span>
+              </a>
+              <a href="../publikasi-riset/PublikasiDanRiset.html" class="inline-flex items-center gap-gutter-xs bg-light-secondary text-light-on-secondary px-gutter-md py-gutter-xs rounded font-label text-label-lg">
+                <span>Lihat Publikasi Terkait</span>
+              </a>
+            </footer>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- Footer Tautan Sistem Informasi (Identik) -->
+    <footer class="bg-light-primary text-light-on-primary border-t border-light-primary">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-section grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-headline text-title-lg text-light-on-primary">Institut Teknologi Khatulistiwa</span>
+          <p class="font-body text-body-md text-light-primary-container">Jl. Soekarno-Hatta Km. 15, Karang Joang, Balikpapan 76127, Kalimantan Timur.</p>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-accent">Sistem Informasi</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-primary-container">
+            <li><a href="#siakad" class="hover:text-light-on-primary">SIAKAD Terpadu</a></li>
+            <li><a href="#elearning" class="hover:text-light-on-primary">E-Learning Kampus (Kuliah Daring)</a></li>
+            <li><a href="#perpustakaan" class="hover:text-light-on-primary">Perpustakaan &amp; Repositori Digital</a></li>
+            <li><a href="#simlitabmas" class="hover:text-light-on-primary">SIMLITABMAS &amp; LPPM</a></li>
+          </ul>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-accent">Navigasi Portal</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-primary-container">
+            <li><a href="../beranda/BerandaPortalITK.html" class="hover:text-light-on-primary">Beranda Portal</a></li>
+            <li><a href="../publikasi-riset/PublikasiDanRiset.html" class="hover:text-light-on-primary">Publikasi dan Riset</a></li>
+            <li><a href="../profil-peneliti/ProfilPeneliti.html" class="hover:text-light-on-primary">Direktori Peneliti</a></li>
+            <li><a href="../login-admin/LoginAdmin.html" class="hover:text-light-on-primary">Login Admin Portal</a></li>
+          </ul>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-accent">Kontak Resmi</h3>
+          <p class="font-body text-body-md text-light-primary-container tabular-nums">Telepon: (0542) 8530-800</p>
+          <p class="font-body text-body-md text-light-primary-container">Surel: humas@itk.ac.id</p>
+        </div>
+      </div>
+      <div class="border-t border-light-on-primary/20">
+        <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-light-primary-container">© 2026 Institut Teknologi Khatulistiwa. Hak Cipta Dilindungi.</span>
+          <span class="font-label text-label-sm text-light-primary-container">Akreditasi Institusi: Unggul (BAN-PT)</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script data-stitch-original-script="c3a392c6c12473b4===../../images/news_ai_lab.jpg|||1d79e5982f2bc101===../../images/news_energy.jpg">
+    const newsData = {
+      1: {
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBMOIHWwaAPF0dyhp0TEFX-wzun_a5tq9ZczTqHWzL0vdxjX5OA3Jd6WFRPVxIZqAH46ZI_86vRAVWdtqh7T7L1mYhn3a4OCVDEXlhEuzaAt5UxWSyVk_27AW-_4JhUVs8RkGbF1t2duyXpvXQYitxRbK49LorxsLEFjyRh5xCGbJLTsoLfqbWcVS_wwZGWTmaqaRq5M1agX2tzwCJVjugD12M3jNVOrsXmpuyX5G8_4hXxdJW2',
+        cat: 'Inovasi Riset',
+        date: '24 Desember 2026',
+        title: 'Tim Mahasiswa ITK Raih Juara I Kontes Drone Otonom Nasional',
+        body: [
+          'Tim Garuda Khatulistiwa dari Program Studi Teknik Informatika dan Teknik Elektro Institut Teknologi Khatulistiwa (ITK) berhasil meraih Juara Pertama pada kategori Wahana Udara Otonom dalam Kontes Robotika Nasional 2026.',
+          'Keunggulan utama wahana rancangan mahasiswa ITK terletak pada algoritma pemetaan visual-inersia (Visual-Inertial Odometry) yang berjalan secara lokal pada komputer mini di dalam drone. Sistem ini memungkinkan wahana melakukan pemetaan kontur lahan gambut dan deteksi titik panas tanpa bergantung pada sinyal GPS.',
+          'Pembimbing tim, Dr. Nadia Kusuma, M.T., menyatakan bahwa riset ini merupakan bagian dari peta jalan pengembangan sistem otonom kampus yang ke depannya akan diuji coba bersama dinas kehutanan daerah untuk mitigasi kebakaran lahan.'
+        ]
+      },
+      2: {
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAINqJbnv0qADJnHvpIvw8cNmZmYZPf3VOWMNPhdNBSfFjpkNehRkA1mj-bFYfxk8vUTZpdve37iJept0GSvp5j3kYVoEnMgV47OBqXn7uFcuTySzHNjGODQuXlNuSKWfjUX2pHZObXGIMASvi6R-NL6spX9Y4RtCQXMh6BazoXP_OeYbcamqsKD32RQ9D9LE721n2UbBeGiHrYgtJov9gW9EfCKo2GJbFW_CwMu1Hi1fgxXNY',
+        cat: 'Kampus Hijau',
+        date: '19 Desember 2026',
+        title: 'Peresmian Laboratorium Mikrogrid Surya Terpadu 250 kWp',
+        body: [
+          'Institut Teknologi Khatulistiwa meresmikan Laboratorium Mikrogrid Surya Terpadu berkapasitas 250 kWp yang terpasang di atap Gedung Kuliah Terpadu.',
+          'Fasilitas ini dilengkapi sistem manajemen baterai cerdas yang mampu menyuplai 35% kebutuhan listrik operasional gedung sekaligus menjadi laboratorium hidup bagi mahasiswa Teknik Elektro.'
+        ]
+      }
+    };
+    function selectNews(id) {
+      const item = newsData[id] || newsData[1];
+      document.getElementById('detail-img').src = item.img;
+      document.getElementById('detail-date').textContent = item.date;
+      document.getElementById('detail-title').textContent = item.title;
+      document.getElementById('detail-body').innerHTML = item.body.map(p => `<p>${p}</p>`).join('');
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById('news-item-' + i);
+        btn.className = i === id
+          ? 'text-left p-gutter-md rounded-lg border-2 border-light-primary bg-light-surface-container-lowest flex flex-col gap-gutter-xs cursor-pointer'
+          : 'text-left p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary flex flex-col gap-gutter-xs cursor-pointer';
+      }
+    }
+  </script>
+
+
+</body></html>
