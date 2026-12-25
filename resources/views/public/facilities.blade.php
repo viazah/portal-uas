@@ -8,7 +8,7 @@
         <section class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             @foreach ($facilities as $facility)
                 <article class="overflow-hidden rounded-xl border border-line bg-panel transition hover:-translate-y-1 hover:shadow-lg">
-                    @if($facility->image && \Illuminate\Support\Facades\Storage::disk(config('filesystems.default'))->exists($facility->image))<img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.default'))->url($facility->image) }}" alt="{{ $facility->name }}" class="h-44 w-full object-cover">@else<div class="grid h-44 place-items-center bg-gradient-to-br from-primary via-slate-700 to-accent text-5xl text-white" aria-hidden="true">▦</div>@endif
+                    @if($facility->image && rescue(fn () => \Illuminate\Support\Facades\Storage::disk(config('filesystems.default'))->exists($facility->image), false))<img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.default'))->url($facility->image) }}" alt="{{ $facility->name }}" class="h-44 w-full object-cover">@else<div class="grid h-44 place-items-center bg-gradient-to-br from-primary via-slate-700 to-accent text-5xl text-white" aria-hidden="true">▦</div>@endif
                     <div class="p-6"><p class="text-xs font-semibold uppercase tracking-widest text-accent">{{ $facility->category }}</p><h2 class="mt-2 font-display text-xl font-semibold">{{ $facility->name }}</h2><p class="mt-3 text-sm leading-6 text-muted">{{ $facility->description }}</p></div>
                 </article>
             @endforeach
