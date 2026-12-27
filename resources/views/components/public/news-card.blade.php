@@ -5,12 +5,7 @@
 <article class="flex h-full flex-col overflow-hidden rounded-xl border border-line bg-panel transition duration-200 hover:-translate-y-1 hover:shadow-lg">
     <a href="{{ route('news.show', $article['slug']) }}" class="group block">
         <div class="relative grid h-48 place-items-center overflow-hidden bg-gradient-to-br {{ $cover }} text-white">
-            @if ($article['image'] && \Illuminate\Support\Facades\Storage::disk(config('filesystems.default'))->exists($article['image']))
-                <img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.default'))->url($article['image']) }}" alt="" class="absolute inset-0 h-full w-full object-cover opacity-70">
-            @else
-                <div class="absolute -right-6 -top-10 h-48 w-48 rounded-full border border-white/20"></div>
-                <div class="absolute -bottom-20 -left-10 h-52 w-52 rounded-full border border-white/20"></div>
-            @endif
+            <img src="{{ $article['image'] ? \Illuminate\Support\Facades\Storage::url($article['image']) : asset('images/default-image.svg') }}" alt="" class="absolute inset-0 h-full w-full object-cover opacity-70">
             <span class="relative rounded-full border border-white/30 bg-white/10 px-6 py-4 text-sm font-semibold tracking-wide backdrop-blur">{{ $article['category'] }}</span>
         </div>
     </a>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Gambar bawaan portal">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f294a"/>
+      <stop offset="0.55" stop-color="#173f68"/>
+      <stop offset="1" stop-color="#64748b"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#background)"/>
+  <circle cx="510" cy="85" r="115" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="2"/>
+  <circle cx="510" cy="85" r="82" fill="none" stroke="#ffffff" stroke-opacity=".1" stroke-width="2"/>
+  <path d="M0 330 155 220l115 82 104-97 266 195H0Z" fill="#0b203b" fill-opacity=".42"/>
+  <path d="M226 307v-91l94-67 94 67v91h-52v-69h-84v69Zm68-125v-32h51v68" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M320 149h26v30h-26z" fill="#f26411"/>
+</svg>

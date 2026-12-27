@@ -7,11 +7,7 @@
         <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm text-muted"><a href="{{ route('home') }}" class="hover:text-primary">Beranda</a><span aria-hidden="true">/</span><a href="{{ route('researchers.index') }}" class="hover:text-primary">Peneliti</a><span aria-hidden="true">/</span><span class="text-primary">Profil</span></nav>
         <section class="grid items-center gap-7 rounded-2xl border border-line bg-panel p-6 sm:p-8 md:grid-cols-12 lg:p-10" aria-label="Identitas peneliti">
             <div class="md:col-span-3">
-                @if ($researcher['image'] && \Illuminate\Support\Facades\Storage::disk(config('filesystems.default'))->exists($researcher['image']))
-                    <img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.default'))->url($researcher['image']) }}" alt="Foto {{ $researcher['name'] }}" class="mx-auto h-48 w-48 rounded-2xl object-cover sm:h-56 sm:w-56">
-                @else
-                    <div class="mx-auto grid h-48 w-48 place-items-center rounded-2xl bg-gradient-to-br from-primary via-slate-700 to-accent/80 font-display text-7xl font-bold text-white sm:h-56 sm:w-56" aria-hidden="true">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($researcher['name'], 0, 1)) }}</div>
-                @endif
+                <img src="{{ $researcher['image'] ? \Illuminate\Support\Facades\Storage::url($researcher['image']) : asset('images/default-image.svg') }}" alt="Foto {{ $researcher['name'] }}" class="mx-auto h-48 w-48 rounded-2xl object-cover sm:h-56 sm:w-56">
             </div>
             <div class="space-y-5 md:col-span-9">
                 <div><p class="text-xs font-semibold uppercase tracking-widest text-accent">NIDN: {{ $researcher['nidn'] }} · {{ $researcher['position'] }}</p><h1 class="mt-2 font-display text-3xl font-bold leading-tight sm:text-4xl">{{ $researcher['name'] }}</h1><p class="mt-2 text-base text-muted">Program Studi {{ $researcher['program'] }}</p></div>
